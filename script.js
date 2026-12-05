@@ -48,11 +48,26 @@ function init3DExperience() {
   });
   const context = canvas.getContext('2d');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const particles = Array.from({ length: 58 }, () => ({
-    x: Math.random() * 2 - 1,
-    y: Math.random() * 2 - 1,
-    z: Math.random() * 1.4 + 0.1,
-  }));
+  // Generate points within a pair of brain lobes plus a small lower stem.
+  // Keeping the shape in normalized coordinates lets it scale cleanly on all screens.
+  function isInsideBrain(x, y) {
+    const leftLobe = ((x + 0.32) / 0.65) ** 2 + ((y + 0.08) / 0.72) ** 2 < 1;
+    const rightLobe = ((x - 0.32) / 0.65) ** 2 + ((y + 0.08) / 0.72) ** 2 < 1;
+    const lowerBrain = (x / 0.52) ** 2 + ((y - 0.43) / 0.43) ** 2 < 1;
+    return (leftLobe || rightLobe || lowerBrain) && y > -0.8 && y < 0.8;
+  }
+
+  function createBrainPoint() {
+    let x;
+    let y;
+    do {
+      x = Math.random() * 2 - 1;
+      y = Math.random() * 1.7 - 0.85;
+    } while (!isInsideBrain(x, y));
+    return { x, y, depth: Math.random(), phase: Math.random() * Math.PI * 2 };
+  }
+
+  const particles = Array.from({ length: 150 }, createBrainPoint);
   let width = 0;
   let height = 0;
 
@@ -65,25 +80,21 @@ function init3DExperience() {
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
   }
 
-  function draw() {
+  function draw(timestamp = 0) {
     context.clearRect(0, 0, width, height);
+    const scale = Math.min(width * 0.2, height * 0.43);
+    const centerX = width * 0.76;
+    const centerY = height * 0.5;
+
     for (const particle of particles) {
-      if (!reduceMotion) {
-        particle.z -= 0.0035;
-        if (particle.z < 0.08) {
-          particle.z = 1.5;
-          particle.x = Math.random() * 2 - 1;
-          particle.y = Math.random() * 2 - 1;
-        }
-      }
-      const perspective = 220 / particle.z;
-      const x = width / 2 + particle.x * perspective;
-      const y = height / 2 + particle.y * perspective;
-      const radius = Math.max(1, 4 / particle.z);
-      const alpha = Math.min(0.45, 0.12 + (1 - particle.z / 1.5) * 0.4);
+      const pulse = reduceMotion ? 0 : Math.sin(timestamp * 0.002 + particle.phase) * 3;
+      const x = centerX + particle.x * scale + pulse;
+      const y = centerY + particle.y * scale + Math.cos(timestamp * 0.0015 + particle.phase) * 2;
+      const radius = 1.1 + particle.depth * 2.2;
+      const alpha = 0.2 + particle.depth * 0.38;
       context.beginPath();
       context.arc(x, y, radius, 0, Math.PI * 2);
-      context.fillStyle = `rgba(71, 124, 120, ${alpha})`;
+      context.fillStyle = `rgba(105, 241, 209, ${alpha})`;
       context.fill();
     }
     if (!reduceMotion) requestAnimationFrame(draw);
