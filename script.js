@@ -105,11 +105,10 @@ function init3DExperience() {
   });
 }
 
-// =========================================================================
-    // Local default. For deployment, set window.MINDTRACK_API_URL before this script loads.
-const API_BASE_URL = (
-  window.MINDTRACK_API_URL || 'https://mental-health-score-prediction-tik8.onrender.com'
-).replace(/\/$/, '');
+// The frontend and API are served by the same FastAPI app, so a relative URL
+// automatically targets the current local or Render deployment.  A separate
+// API can still be supplied before this script loads via MINDTRACK_API_URL.
+const API_BASE_URL = (window.MINDTRACK_API_URL || '').replace(/\/$/, '');
 
     async function predictMentalHealthScore(payload) {
       const response = await fetch(`${API_BASE_URL}/predict`, {

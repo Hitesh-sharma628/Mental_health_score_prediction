@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import Literal
 
 import joblib
@@ -9,8 +10,12 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 
+# Resolve local files from this module so the app works regardless of the
+# directory from which Uvicorn is started (locally and on Render).
+BASE_DIR = Path(__file__).resolve().parent
+
 # Keep the model file beside app.py, or set MODEL_PATH to its full path.
-MODEL_PATH = os.getenv("MODEL_PATH", "Mental_health_score.pkl")
+MODEL_PATH = Path(os.getenv("MODEL_PATH", str(BASE_DIR / "Mental_health_score.pkl")))
 model = joblib.load(MODEL_PATH)
 
 # These are the country categories used when the model was trained.
@@ -39,7 +44,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 class StudentData(BaseModel):
     age: int = Field(..., ge=10, le=100)
@@ -76,7 +80,19 @@ def normalize_country(country: str) -> str:
 @app.get("/", include_in_schema=False)
 def frontend():
     """Serve the existing browser interface from the same app as the API."""
-    return FileResponse("index.html")
+    return FileResponse(BASE_DIR / "index.html")
+
+
+@app.get("/static/styles.css", include_in_schema=False)
+def stylesheet():
+    """Serve the stylesheet without exposing project files as static assets."""
+    return FileResponse(BASE_DIR / "styles.css", media_type="text/css")
+
+
+@app.get("/static/script.js", include_in_schema=False)
+def frontend_script():
+    """Serve the browser code without exposing project files as static assets."""
+    return FileResponse(BASE_DIR / "script.js", media_type="application/javascript")
 
 
 @app.get("/health")
