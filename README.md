@@ -1,5 +1,7 @@
 # MindTrack — Mental Health Score Prediction
 
+Live Link -: https://mental-health-score-prediction-1-c3et.onrender.com
+
 MindTrack is a machine-learning web application that estimates a student's mental health score from social-media habits, academic routine, activity, sleep, and self-reported stress.
 
 > The score is an analytical model output only. It is not a medical diagnosis or a replacement for professional mental-health advice.
