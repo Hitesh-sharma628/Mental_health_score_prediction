@@ -10,9 +10,9 @@ function init3DExperience() {
   const style = document.createElement('style');
   style.textContent = `
     :root { color-scheme: dark; }
-    body { background: radial-gradient(circle at 15% -10%, #35205c 0, transparent 31%), radial-gradient(circle at 93% 7%, #063d42 0, transparent 29%), #07110f !important; color: #f5f4ff !important; }
+    body { background: radial-gradient(circle at 12% -8%, #25174b 0, transparent 32%), radial-gradient(circle at 95% 6%, #073b42 0, transparent 30%), #050711 !important; color: #f5f4ff !important; }
     #app-header { background: rgba(8, 17, 24, .72) !important; border-color: rgba(182, 156, 255, .18) !important; backdrop-filter: blur(18px); }
-    #home { isolation: isolate; overflow: hidden; perspective: 1200px; background: radial-gradient(circle at 78% 25%, rgba(136, 75, 220, .28), transparent 28%), linear-gradient(135deg, rgba(8, 26, 31, .98), rgba(15, 10, 32, .96)) !important; }
+    #home { isolation: isolate; overflow: hidden; perspective: 1200px; background: radial-gradient(circle at 76% 48%, rgba(62, 225, 199, .12), transparent 22%), radial-gradient(circle at 78% 25%, rgba(136, 75, 220, .32), transparent 33%), linear-gradient(135deg, rgba(5, 15, 25, .99), rgba(14, 8, 36, .98)) !important; }
     .mindtrack-3d-canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; opacity: .9; }
     .mindtrack-orb { position: absolute; z-index: 0; width: 18rem; aspect-ratio: 1; border-radius: 50%; pointer-events: none; filter: blur(2px); opacity: .72; mix-blend-mode: screen; animation: mindtrack-float 12s ease-in-out infinite alternate; }
     .mindtrack-orb-one { top: -8rem; right: 4%; background: radial-gradient(circle at 30% 28%, #f4a8ff, #a33aff 34%, transparent 69%); }
@@ -85,6 +85,7 @@ function init3DExperience() {
     const scale = Math.min(width * 0.2, height * 0.43);
     const centerX = width * 0.76;
     const centerY = height * 0.5;
+    const renderedPoints = [];
 
     for (const particle of particles) {
       const pulse = reduceMotion ? 0 : Math.sin(timestamp * 0.002 + particle.phase) * 3;
@@ -92,10 +93,28 @@ function init3DExperience() {
       const y = centerY + particle.y * scale + Math.cos(timestamp * 0.0015 + particle.phase) * 2;
       const radius = 1.1 + particle.depth * 2.2;
       const alpha = 0.2 + particle.depth * 0.38;
+      renderedPoints.push({ x, y, alpha });
       context.beginPath();
       context.arc(x, y, radius, 0, Math.PI * 2);
       context.fillStyle = `rgba(105, 241, 209, ${alpha})`;
       context.fill();
+    }
+
+    // Fine connections turn the particles into a neural, brain-like structure.
+    for (let index = 0; index < renderedPoints.length; index += 1) {
+      const point = renderedPoints[index];
+      for (let offset = 1; offset <= 3; offset += 1) {
+        const neighbour = renderedPoints[index + offset];
+        if (!neighbour) continue;
+        const distance = Math.hypot(point.x - neighbour.x, point.y - neighbour.y);
+        if (distance > 54) continue;
+        context.beginPath();
+        context.moveTo(point.x, point.y);
+        context.lineTo(neighbour.x, neighbour.y);
+        context.strokeStyle = `rgba(139, 92, 246, ${0.12 * (1 - distance / 54)})`;
+        context.lineWidth = 0.65;
+        context.stroke();
+      }
     }
     if (!reduceMotion) requestAnimationFrame(draw);
   }
