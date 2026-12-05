@@ -107,7 +107,9 @@ function init3DExperience() {
 
 // =========================================================================
     // Local default. For deployment, set window.MINDTRACK_API_URL before this script loads.
-    const API_BASE_URL = (window.MINDTRACK_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+const API_BASE_URL = (
+  window.MINDTRACK_API_URL || 'https://mental-health-score-prediction-tik8.onrender.com'
+).replace(/\/$/, '');
 
     async function predictMentalHealthScore(payload) {
       const response = await fetch(`${API_BASE_URL}/predict`, {
@@ -357,7 +359,7 @@ function init3DExperience() {
         } catch (err) {
           const isNetworkError = err instanceof TypeError;
           const friendlyMsg = isNetworkError
-            ? 'Could not connect to the FastAPI backend at http://127.0.0.1:8000. Please ensure the server is running and CORS is enabled.'
+            ? 'Could not connect to the prediction service. Please try again in a moment.'
             : `Prediction request failed: ${err.message}`;
           showApiError(friendlyMsg);
         } finally {
