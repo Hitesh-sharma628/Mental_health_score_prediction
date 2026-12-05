@@ -11,12 +11,12 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'muted-teal': '#477C78',
+        'muted-teal': '#C84A5E',
         'on-muted-teal': '#FFFFFF',
-        'primary-hover': '#316763',
-        'primary-tint': '#EAF3F1',
-        'soft-lavender': '#E9E5F4',
-        'on-soft-lavender': '#302F3A',
+        'primary-hover': '#A63B4F',
+        'primary-tint': '#FCEAEC',
+        'soft-lavender': '#F8E7EA',
+        'on-soft-lavender': '#63313B',
         'warm-off-white': '#F8F8F5',
         'surface-card': '#FFFFFF',
         'on-surface-card': '#292D32',
@@ -112,13 +112,88 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </header>
 
   <main class="flex-1">
+    <!-- HeroSection Component -->
+    <section id="home" class="pt-2 pb-10 sm:pt-3 sm:pb-16 border-b border-border-subtle bg-surface-card">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-7 flex flex-col items-start gap-5">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-charcoal text-balance" data-design-text-token="display-lg">
+              Understand Your Digital Lifestyle
+            </h1>
+
+            <p class="font-body text-body-lg text-text-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+              Explore how your digital habits, academic routine, physical activity and sleep patterns relate to your mental health score.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#assessment" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-muted-teal text-on-muted-teal hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Assessment</span>
+                <i data-lucide="arrow-down" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+              <a href="#about" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-surface-card text-dark-charcoal border border-border-subtle hover:bg-soft-lavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">How It Works</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-warm-off-white border border-border-subtle rounded-lg p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-title text-title-md text-dark-charcoal" data-design-text-token="title-md">Assessment Dimensions</h2>
+                <span class="font-label text-label-sm text-text-muted tabular-nums" data-design-text-token="label-sm">12 Inputs</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-surface-card border border-border-subtle rounded-md p-3.5 flex items-start gap-3">
+                  <div class="w-8 h-8 rounded bg-primary-tint text-muted-teal flex items-center justify-center shrink-0">
+                    <i data-lucide="user" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Personal Info</p>
+                    <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Age, gender, country, level</p>
+                  </div>
+                </div>
+                <div class="bg-surface-card border border-border-subtle rounded-md p-3.5 flex items-start gap-3">
+                  <div class="w-8 h-8 rounded bg-soft-lavender text-on-soft-lavender flex items-center justify-center shrink-0">
+                    <i data-lucide="smartphone" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Digital Lifestyle</p>
+                    <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Platform, purpose, screen time</p>
+                  </div>
+                </div>
+                <div class="bg-surface-card border border-border-subtle rounded-md p-3.5 flex items-start gap-3">
+                  <div class="w-8 h-8 rounded bg-primary-tint text-muted-teal flex items-center justify-center shrink-0">
+                    <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Daily Routine</p>
+                    <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Study, activity, and sleep</p>
+                  </div>
+                </div>
+                <div class="bg-surface-card border border-border-subtle rounded-md p-3.5 flex items-start gap-3">
+                  <div class="w-8 h-8 rounded bg-soft-lavender text-on-soft-lavender flex items-center justify-center shrink-0">
+                    <i data-lucide="gauge" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Stress Level</p>
+                    <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Self-reported stress tier</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- AssessmentForm Component -->
     <section id="assessment" class="pt-6 pb-12 sm:pt-8 sm:pb-16">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <h2 class="font-headline text-headline-lg text-dark-charcoal" data-design-text-token="headline-lg">Wellness Assessment</h2>
             <p class="font-body text-body-md text-text-muted mt-1" data-design-text-token="body-md">Complete all four sections below to generate your predicted mental health score.</p>
+            <p class="font-body text-body-md text-text-muted mt-2">Your score is an estimate, not a medical diagnosis.</p>
           </div>
           <button type="button" id="reset-form-top" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-surface-card text-dark-charcoal border border-border-subtle hover:bg-soft-lavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change self-start sm:self-auto">
             <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
@@ -464,85 +539,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </footer>
           </article>
         </section>
-      </div>
-    </section>
-
-    <!-- HeroSection Component -->
-    <section id="home" class="py-12 sm:py-16 border-b border-border-subtle bg-surface-card">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div class="lg:col-span-7 flex flex-col items-start gap-5">
-            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-lavender text-on-soft-lavender">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i>
-              <span class="font-label text-label-sm" data-design-text-token="label-sm">Student Wellness Analytics</span>
-            </span>
-
-            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-charcoal text-balance" data-design-text-token="display-lg">
-              Understand Your Digital Lifestyle
-            </h1>
-
-            <p class="font-body text-body-lg text-text-muted max-w-prose text-pretty" data-design-text-token="body-lg">
-              Explore how your digital habits, academic routine, physical activity and sleep patterns relate to your mental health score.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#assessment" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-muted-teal text-on-muted-teal hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
-                <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Assessment</span>
-                <i data-lucide="arrow-down" class="w-4 h-4" aria-hidden="true"></i>
-              </a>
-              <a href="#about" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-surface-card text-dark-charcoal border border-border-subtle hover:bg-soft-lavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
-                <span class="font-label text-label-lg" data-design-text-token="label-lg">How It Works</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5">
-            <div class="bg-warm-off-white border border-border-subtle rounded-lg p-6">
-              <div class="flex items-center justify-between mb-4">
-                <h2 class="font-title text-title-md text-dark-charcoal" data-design-text-token="title-md">Assessment Dimensions</h2>
-                <span class="font-label text-label-sm text-text-muted tabular-nums" data-design-text-token="label-sm">12 Inputs</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="bg-surface-card border border-border-subtle rounded-md p-3.5 flex items-start gap-3">
-                  <div class="w-8 h-8 rounded bg-primary-tint text-muted-teal flex items-center justify-center shrink-0">
-                    <i data-lucide="user" class="w-4 h-4" aria-hidden="true"></i>
-                  </div>
-                  <div>
-                    <p class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Personal Info</p>
-                    <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Age, gender, country, level</p>
-                  </div>
-                </div>
-                <div class="bg-surface-card border border-border-subtle rounded-md p-3.5 flex items-start gap-3">
-                  <div class="w-8 h-8 rounded bg-soft-lavender text-on-soft-lavender flex items-center justify-center shrink-0">
-                    <i data-lucide="smartphone" class="w-4 h-4" aria-hidden="true"></i>
-                  </div>
-                  <div>
-                    <p class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Digital Lifestyle</p>
-                    <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Platform, purpose, screen time</p>
-                  </div>
-                </div>
-                <div class="bg-surface-card border border-border-subtle rounded-md p-3.5 flex items-start gap-3">
-                  <div class="w-8 h-8 rounded bg-primary-tint text-muted-teal flex items-center justify-center shrink-0">
-                    <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
-                  </div>
-                  <div>
-                    <p class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Daily Routine</p>
-                    <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Study, activity, and sleep</p>
-                  </div>
-                </div>
-                <div class="bg-surface-card border border-border-subtle rounded-md p-3.5 flex items-start gap-3">
-                  <div class="w-8 h-8 rounded bg-soft-lavender text-on-soft-lavender flex items-center justify-center shrink-0">
-                    <i data-lucide="gauge" class="w-4 h-4" aria-hidden="true"></i>
-                  </div>
-                  <div>
-                    <p class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Stress Level</p>
-                    <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Self-reported stress tier</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 

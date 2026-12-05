@@ -10,29 +10,32 @@ function init3DExperience() {
   const style = document.createElement('style');
   style.textContent = `
     :root { color-scheme: dark; }
-    body { background: radial-gradient(circle at 12% -8%, #25174b 0, transparent 32%), radial-gradient(circle at 95% 6%, #073b42 0, transparent 30%), #050711 !important; color: #f5f4ff !important; }
-    #app-header { background: rgba(8, 17, 24, .72) !important; border-color: rgba(182, 156, 255, .18) !important; backdrop-filter: blur(18px); }
-    #home { isolation: isolate; overflow: hidden; perspective: 1200px; background: radial-gradient(circle at 76% 48%, rgba(62, 225, 199, .12), transparent 22%), radial-gradient(circle at 78% 25%, rgba(136, 75, 220, .32), transparent 33%), linear-gradient(135deg, rgba(5, 15, 25, .99), rgba(14, 8, 36, .98)) !important; }
+    body { background: radial-gradient(circle at 12% -8%, #3a111b 0, transparent 32%), radial-gradient(circle at 95% 6%, #3f2019 0, transparent 30%), #0a090c !important; color: #fff5f4 !important; }
+    #app-header { background: rgba(18, 12, 15, .78) !important; border-color: rgba(255, 145, 151, .2) !important; backdrop-filter: blur(18px); }
+    #home { isolation: isolate; overflow: hidden; perspective: 1200px; background: radial-gradient(circle at 76% 48%, rgba(255, 120, 128, .14), transparent 22%), radial-gradient(circle at 78% 25%, rgba(231, 71, 97, .26), transparent 33%), linear-gradient(135deg, rgba(16, 11, 16, .99), rgba(33, 16, 22, .98)) !important; }
     .mindtrack-3d-canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; opacity: .9; }
     .mindtrack-orb { position: absolute; z-index: 0; width: 18rem; aspect-ratio: 1; border-radius: 50%; pointer-events: none; filter: blur(2px); opacity: .72; mix-blend-mode: screen; animation: mindtrack-float 12s ease-in-out infinite alternate; }
-    .mindtrack-orb-one { top: -8rem; right: 4%; background: radial-gradient(circle at 30% 28%, #f4a8ff, #a33aff 34%, transparent 69%); }
-    .mindtrack-orb-two { bottom: -11rem; left: 24%; width: 22rem; background: radial-gradient(circle at 35% 30%, #7affe9, #099eaa 36%, transparent 70%); animation-delay: -5s; }
+    .mindtrack-orb-one { top: -8rem; right: 4%; background: radial-gradient(circle at 30% 28%, #ffd0b5, #ef5c70 34%, transparent 69%); }
+    .mindtrack-orb-two { bottom: -11rem; left: 24%; width: 22rem; background: radial-gradient(circle at 35% 30%, #ffcf84, #ff6c57 36%, transparent 70%); animation-delay: -5s; }
     @keyframes mindtrack-float { from { transform: translate3d(-20px, -8px, 0) scale(.94); } to { transform: translate3d(34px, 26px, 90px) scale(1.1); } }
     @media (prefers-reduced-motion: reduce) { .mindtrack-orb { animation: none; } }
     #home > :not(.mindtrack-3d-canvas) { position: relative; z-index: 1; }
-    .bg-warm-off-white, .bg-surface-card { background: rgba(15, 25, 32, .76) !important; }
-    .card-surface, article.bg-surface-card, #home .bg-warm-off-white { border-color: rgba(194, 173, 255, .2) !important; box-shadow: 0 18px 48px rgba(0, 0, 0, .25), inset 0 1px rgba(255, 255, 255, .06) !important; backdrop-filter: blur(16px); }
+    #home .mindtrack-orb { position: absolute; z-index: 0; }
+    #home .max-w-6xl { position: relative; z-index: 2; }
+    .bg-warm-off-white, .bg-surface-card { background: rgba(24, 18, 20, .78) !important; }
+    .card-surface, article.bg-surface-card, #home .bg-warm-off-white { border-color: rgba(255, 196, 192, .18) !important; box-shadow: 0 18px 48px rgba(0, 0, 0, .25), inset 0 1px rgba(255, 255, 255, .06) !important; backdrop-filter: blur(16px); }
     .text-dark-charcoal, .text-on-surface-card, .text-on-soft-lavender { color: #f7f4ff !important; }
-    .text-text-muted { color: #aebac2 !important; }
-    .border-border-subtle { border-color: rgba(185, 196, 211, .18) !important; }
-    .bg-primary-tint, .bg-soft-lavender { background: rgba(151, 107, 231, .18) !important; }
-    .text-muted-teal, .text-success { color: #69f1d1 !important; }
-    .bg-muted-teal { background: linear-gradient(120deg, #7a3fea, #10a895) !important; box-shadow: 0 10px 26px rgba(71, 55, 184, .35); }
-    .bg-muted-teal:hover { background: linear-gradient(120deg, #9258ff, #17c7ad) !important; }
-    input, select { background: rgba(4, 12, 17, .67) !important; color: #f5f4ff !important; border-color: rgba(185, 196, 211, .25) !important; }
-    option { background: #0e1720; color: #f5f4ff; }
+    .text-text-muted { color: #c9b9ba !important; }
+    .border-border-subtle { border-color: rgba(255, 204, 202, .16) !important; }
+    .bg-primary-tint, .bg-soft-lavender { background: rgba(239, 82, 104, .16) !important; }
+    .text-muted-teal { color: #ff9ba5 !important; }
+    .text-success { color: #80e3b2 !important; }
+    .bg-muted-teal { background: linear-gradient(120deg, #d9445b, #ff765f) !important; box-shadow: 0 10px 26px rgba(217, 68, 91, .3); }
+    .bg-muted-teal:hover { background: linear-gradient(120deg, #ec5265, #ff9572) !important; }
+    input, select { background: rgba(10, 8, 11, .72) !important; color: #fff5f4 !important; border-color: rgba(255, 204, 202, .25) !important; }
+    option { background: #1b1014; color: #fff5f4; }
     .mindtrack-tilt { transform-style: preserve-3d; will-change: transform; transition: transform 180ms ease-out, box-shadow 180ms ease-out; }
-    .mindtrack-tilt:hover { box-shadow: 0 26px 55px rgba(121, 70, 232, .25), 0 0 35px rgba(35, 220, 186, .12) !important; }
+    .mindtrack-tilt:hover { box-shadow: 0 26px 55px rgba(217, 68, 91, .22), 0 0 35px rgba(255, 149, 114, .12) !important; }
   `;
   document.head.appendChild(style);
 
@@ -138,7 +141,10 @@ function init3DExperience() {
 // The frontend and API are served by the same FastAPI app, so a relative URL
 // automatically targets the current local or Render deployment.  A separate
 // API can still be supplied before this script loads via MINDTRACK_API_URL.
-const API_BASE_URL = (window.MINDTRACK_API_URL || '').replace(/\/$/, '');
+const DEFAULT_API_BASE_URL = window.location.protocol === 'file:'
+  ? 'http://127.0.0.1:8000'
+  : '';
+const API_BASE_URL = (window.MINDTRACK_API_URL || DEFAULT_API_BASE_URL).replace(/\/$/, '');
 
     async function predictMentalHealthScore(payload) {
       const response = await fetch(`${API_BASE_URL}/predict`, {
@@ -402,7 +408,7 @@ const API_BASE_URL = (window.MINDTRACK_API_URL || '').replace(/\/$/, '');
         } catch (err) {
           const isNetworkError = err instanceof TypeError;
           const friendlyMsg = isNetworkError
-            ? 'Could not connect to the prediction service. Please try again in a moment.'
+            ? `Could not connect to the prediction service at ${API_BASE_URL || window.location.origin}. Check that the backend is running and try again.`
             : `Prediction request failed: ${err.message}`;
           showApiError(friendlyMsg);
         } finally {

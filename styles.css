@@ -19,3 +19,34 @@
     input[type="number"]::-webkit-outer-spin-button {
       opacity: 0.6;
     }
+
+    #assessment {
+      background:
+        radial-gradient(circle at 8% 0, rgba(217, 68, 91, 0.14), transparent 28rem),
+        #0a090c;
+    }
+
+    #mental-health-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    #mental-health-form > article {
+      min-width: 0;
+    }
+
+    #mental-health-form > div:last-child {
+      grid-column: 1 / -1;
+      padding: 1rem;
+      border: 1px solid rgba(255, 204, 202, 0.16);
+      border-radius: 1rem;
+      background: rgba(24, 18, 20, 0.78);
+    }
+
+    @media (min-width: 64rem) {
+      #mental-health-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+    }
