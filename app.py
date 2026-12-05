@@ -89,9 +89,21 @@ def stylesheet():
     return FileResponse(BASE_DIR / "styles.css", media_type="text/css")
 
 
+@app.get("/styles.css", include_in_schema=False)
+def stylesheet_at_root():
+    """Support the same asset URL used by Render Static Sites."""
+    return FileResponse(BASE_DIR / "styles.css", media_type="text/css")
+
+
 @app.get("/static/script.js", include_in_schema=False)
 def frontend_script():
     """Serve the browser code without exposing project files as static assets."""
+    return FileResponse(BASE_DIR / "script.js", media_type="application/javascript")
+
+
+@app.get("/script.js", include_in_schema=False)
+def frontend_script_at_root():
+    """Support the same asset URL used by Render Static Sites."""
     return FileResponse(BASE_DIR / "script.js", media_type="application/javascript")
 
 
