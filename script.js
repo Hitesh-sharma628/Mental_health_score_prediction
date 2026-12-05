@@ -1,0 +1,367 @@
+﻿// =========================================================================
+    // API Service (FastAPI Backend Integration)
+// =========================================================================
+// 3D visual layer (JavaScript only)
+// =========================================================================
+function init3DExperience() {
+  const hero = document.getElementById('home');
+  if (!hero) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    :root { color-scheme: dark; }
+    body { background: radial-gradient(circle at 15% -10%, #35205c 0, transparent 31%), radial-gradient(circle at 93% 7%, #063d42 0, transparent 29%), #07110f !important; color: #f5f4ff !important; }
+    #app-header { background: rgba(8, 17, 24, .72) !important; border-color: rgba(182, 156, 255, .18) !important; backdrop-filter: blur(18px); }
+    #home { isolation: isolate; overflow: hidden; perspective: 1200px; background: radial-gradient(circle at 78% 25%, rgba(136, 75, 220, .28), transparent 28%), linear-gradient(135deg, rgba(8, 26, 31, .98), rgba(15, 10, 32, .96)) !important; }
+    .mindtrack-3d-canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; opacity: .9; }
+    .mindtrack-orb { position: absolute; z-index: 0; width: 18rem; aspect-ratio: 1; border-radius: 50%; pointer-events: none; filter: blur(2px); opacity: .72; mix-blend-mode: screen; animation: mindtrack-float 12s ease-in-out infinite alternate; }
+    .mindtrack-orb-one { top: -8rem; right: 4%; background: radial-gradient(circle at 30% 28%, #f4a8ff, #a33aff 34%, transparent 69%); }
+    .mindtrack-orb-two { bottom: -11rem; left: 24%; width: 22rem; background: radial-gradient(circle at 35% 30%, #7affe9, #099eaa 36%, transparent 70%); animation-delay: -5s; }
+    @keyframes mindtrack-float { from { transform: translate3d(-20px, -8px, 0) scale(.94); } to { transform: translate3d(34px, 26px, 90px) scale(1.1); } }
+    @media (prefers-reduced-motion: reduce) { .mindtrack-orb { animation: none; } }
+    #home > :not(.mindtrack-3d-canvas) { position: relative; z-index: 1; }
+    .bg-warm-off-white, .bg-surface-card { background: rgba(15, 25, 32, .76) !important; }
+    .card-surface, article.bg-surface-card, #home .bg-warm-off-white { border-color: rgba(194, 173, 255, .2) !important; box-shadow: 0 18px 48px rgba(0, 0, 0, .25), inset 0 1px rgba(255, 255, 255, .06) !important; backdrop-filter: blur(16px); }
+    .text-dark-charcoal, .text-on-surface-card, .text-on-soft-lavender { color: #f7f4ff !important; }
+    .text-text-muted { color: #aebac2 !important; }
+    .border-border-subtle { border-color: rgba(185, 196, 211, .18) !important; }
+    .bg-primary-tint, .bg-soft-lavender { background: rgba(151, 107, 231, .18) !important; }
+    .text-muted-teal, .text-success { color: #69f1d1 !important; }
+    .bg-muted-teal { background: linear-gradient(120deg, #7a3fea, #10a895) !important; box-shadow: 0 10px 26px rgba(71, 55, 184, .35); }
+    .bg-muted-teal:hover { background: linear-gradient(120deg, #9258ff, #17c7ad) !important; }
+    input, select { background: rgba(4, 12, 17, .67) !important; color: #f5f4ff !important; border-color: rgba(185, 196, 211, .25) !important; }
+    option { background: #0e1720; color: #f5f4ff; }
+    .mindtrack-tilt { transform-style: preserve-3d; will-change: transform; transition: transform 180ms ease-out, box-shadow 180ms ease-out; }
+    .mindtrack-tilt:hover { box-shadow: 0 26px 55px rgba(121, 70, 232, .25), 0 0 35px rgba(35, 220, 186, .12) !important; }
+  `;
+  document.head.appendChild(style);
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'mindtrack-3d-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  hero.prepend(canvas);
+  ['mindtrack-orb-one', 'mindtrack-orb-two'].forEach((variant) => {
+    const orb = document.createElement('div');
+    orb.className = `mindtrack-orb ${variant}`;
+    orb.setAttribute('aria-hidden', 'true');
+    hero.prepend(orb);
+  });
+  const context = canvas.getContext('2d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const particles = Array.from({ length: 58 }, () => ({
+    x: Math.random() * 2 - 1,
+    y: Math.random() * 2 - 1,
+    z: Math.random() * 1.4 + 0.1,
+  }));
+  let width = 0;
+  let height = 0;
+
+  function resizeCanvas() {
+    width = hero.clientWidth;
+    height = hero.clientHeight;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  function draw() {
+    context.clearRect(0, 0, width, height);
+    for (const particle of particles) {
+      if (!reduceMotion) {
+        particle.z -= 0.0035;
+        if (particle.z < 0.08) {
+          particle.z = 1.5;
+          particle.x = Math.random() * 2 - 1;
+          particle.y = Math.random() * 2 - 1;
+        }
+      }
+      const perspective = 220 / particle.z;
+      const x = width / 2 + particle.x * perspective;
+      const y = height / 2 + particle.y * perspective;
+      const radius = Math.max(1, 4 / particle.z);
+      const alpha = Math.min(0.45, 0.12 + (1 - particle.z / 1.5) * 0.4);
+      context.beginPath();
+      context.arc(x, y, radius, 0, Math.PI * 2);
+      context.fillStyle = `rgba(71, 124, 120, ${alpha})`;
+      context.fill();
+    }
+    if (!reduceMotion) requestAnimationFrame(draw);
+  }
+
+  resizeCanvas();
+  draw();
+  window.addEventListener('resize', resizeCanvas, { passive: true });
+
+  document.querySelectorAll('.card-surface, #home .bg-warm-off-white').forEach((card) => {
+    card.classList.add('mindtrack-tilt');
+    card.addEventListener('pointermove', (event) => {
+      const bounds = card.getBoundingClientRect();
+      const rotateY = ((event.clientX - bounds.left) / bounds.width - 0.5) * 7;
+      const rotateX = ((event.clientY - bounds.top) / bounds.height - 0.5) * -7;
+      card.style.transform = `translateZ(12px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
+}
+
+// =========================================================================
+    // Local default. For deployment, set window.MINDTRACK_API_URL before this script loads.
+    const API_BASE_URL = (window.MINDTRACK_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+
+    async function predictMentalHealthScore(payload) {
+      const response = await fetch(`${API_BASE_URL}/predict`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        let detail = `Server responded with status ${response.status}`;
+        try {
+          const errData = await response.json();
+          if (errData && errData.detail) {
+            detail = typeof errData.detail === 'string'
+              ? errData.detail
+              : JSON.stringify(errData.detail);
+          }
+        } catch (_) {
+          // Keep default status detail if body is not JSON
+        }
+        throw new Error(detail);
+      }
+
+      const data = await response.json();
+      if (typeof data.predicted_mental_health_score !== 'number') {
+        throw new Error('Unexpected response format from prediction server.');
+      }
+      return data;
+    }
+
+    // =========================================================================
+    // Validation & Form Controller
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      init3DExperience();
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      const form = document.getElementById('mental-health-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const submitBtnText = document.getElementById('submit-btn-text');
+      const submitIcon = document.getElementById('submit-icon');
+      const submitSpinner = document.getElementById('submit-spinner');
+      const resetTopBtn = document.getElementById('reset-form-top');
+      const resetBottomBtn = document.getElementById('reset-form-bottom');
+      const apiErrorBanner = document.getElementById('api-error-banner');
+      const apiErrorMessage = document.getElementById('api-error-message');
+      const dismissApiErrorBtn = document.getElementById('dismiss-api-error');
+      const resultSection = document.getElementById('prediction-result-section');
+      const scoreValueEl = document.getElementById('predicted-score-value');
+      const scorePercentEl = document.getElementById('predicted-score-percent');
+      const scoreProgressBar = document.getElementById('score-progressbar');
+      const scoreProgressFill = document.getElementById('score-progress-fill');
+      const anotherAssessmentBtn = document.getElementById('another-assessment-btn');
+
+      let isSubmitting = false;
+
+      const fieldIds = [
+        'age',
+        'gender',
+        'country',
+        'academic_level',
+        'most_used_platform',
+        'purpose_of_use',
+        'avg_daily_usage_hours',
+        'daily_unlocks',
+        'study_hours',
+        'physical_activity_hours',
+        'sleep_hours_per_night',
+        'stress_level',
+      ];
+
+      function setFieldError(fieldId, message) {
+        const input = document.getElementById(fieldId);
+        const errorEl = document.getElementById(`error-${fieldId}`);
+        if (!input || !errorEl) return;
+
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          input.setAttribute('aria-describedby', `error-${fieldId}`);
+          input.classList.add('border-error');
+          input.classList.remove('border-border-subtle');
+          errorEl.textContent = message;
+          errorEl.classList.remove('hidden');
+        } else {
+          input.removeAttribute('aria-invalid');
+          input.removeAttribute('aria-describedby');
+          input.classList.remove('border-error');
+          input.classList.add('border-border-subtle');
+          errorEl.textContent = '';
+          errorEl.classList.add('hidden');
+        }
+      }
+
+      function validateField(fieldId) {
+        const input = document.getElementById(fieldId);
+        const raw = input.value.trim();
+
+        if (!raw) {
+          setFieldError(fieldId, 'This field is required.');
+          return false;
+        }
+
+        if (fieldId === 'age') {
+          const val = Number(raw);
+          if (!Number.isInteger(val) || val < 10 || val > 100) {
+            setFieldError(fieldId, 'Age must be a whole number between 10 and 100.');
+            return false;
+          }
+        }
+
+        if (['avg_daily_usage_hours', 'study_hours', 'physical_activity_hours', 'sleep_hours_per_night'].includes(fieldId)) {
+          const val = Number(raw);
+          if (Number.isNaN(val) || val < 0 || val > 24) {
+            setFieldError(fieldId, 'Please enter a number between 0 and 24.');
+            return false;
+          }
+        }
+
+        if (fieldId === 'daily_unlocks') {
+          const val = Number(raw);
+          if (!Number.isInteger(val) || val < 0) {
+            setFieldError(fieldId, 'Daily unlocks must be a whole number (0 or more).');
+            return false;
+          }
+        }
+
+        setFieldError(fieldId, '');
+        return true;
+      }
+
+      function validateAll() {
+        let allValid = true;
+        let firstInvalidEl = null;
+
+        for (const id of fieldIds) {
+          const valid = validateField(id);
+          if (!valid) {
+            allValid = false;
+            if (!firstInvalidEl) {
+              firstInvalidEl = document.getElementById(id);
+            }
+          }
+        }
+
+        if (firstInvalidEl) {
+          firstInvalidEl.focus();
+        }
+        return allValid;
+      }
+
+      fieldIds.forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener('blur', () => validateField(id));
+        el.addEventListener('input', () => {
+          if (el.getAttribute('aria-invalid') === 'true') {
+            validateField(id);
+          }
+        });
+      });
+
+      function setLoadingState(loading) {
+        isSubmitting = loading;
+        submitBtn.disabled = loading;
+        resetTopBtn.disabled = loading;
+        resetBottomBtn.disabled = loading;
+
+        if (loading) {
+          submitBtnText.textContent = 'Predicting Score...';
+          submitIcon.classList.add('hidden');
+          submitSpinner.classList.remove('hidden');
+        } else {
+          submitBtnText.textContent = 'Predict Mental Health Score';
+          submitIcon.classList.remove('hidden');
+          submitSpinner.classList.add('hidden');
+        }
+      }
+
+      function showApiError(message) {
+        apiErrorMessage.textContent = message;
+        apiErrorBanner.classList.remove('hidden');
+        apiErrorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideApiError() {
+        apiErrorBanner.classList.add('hidden');
+      }
+
+      function renderPredictionResult(score) {
+        const clamped = Math.max(0, Math.min(10, score));
+        const pct = Math.round((clamped / 10) * 100);
+
+        scoreValueEl.textContent = score.toFixed(2);
+        scorePercentEl.textContent = `${score.toFixed(2)} / 10`;
+        scoreProgressBar.setAttribute('aria-valuenow', String(clamped));
+        scoreProgressFill.style.width = `${pct}%`;
+
+        resultSection.classList.remove('hidden');
+        resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAssessmentForm() {
+        form.reset();
+        fieldIds.forEach((id) => setFieldError(id, ''));
+        hideApiError();
+        resultSection.classList.add('hidden');
+      }
+
+      resetTopBtn.addEventListener('click', resetAssessmentForm);
+      resetBottomBtn.addEventListener('click', resetAssessmentForm);
+      dismissApiErrorBtn.addEventListener('click', hideApiError);
+
+      anotherAssessmentBtn.addEventListener('click', () => {
+        resetAssessmentForm();
+        document.getElementById('assessment').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (isSubmitting) return;
+
+        hideApiError();
+        if (!validateAll()) return;
+
+        const payload = {
+          age: parseInt(document.getElementById('age').value.trim(), 10),
+          gender: document.getElementById('gender').value,
+          country: document.getElementById('country').value.trim(),
+          academic_level: document.getElementById('academic_level').value,
+          most_used_platform: document.getElementById('most_used_platform').value,
+          purpose_of_use: document.getElementById('purpose_of_use').value,
+          avg_daily_usage_hours: parseFloat(document.getElementById('avg_daily_usage_hours').value.trim()),
+          daily_unlocks: parseInt(document.getElementById('daily_unlocks').value.trim(), 10),
+          study_hours: parseFloat(document.getElementById('study_hours').value.trim()),
+          physical_activity_hours: parseFloat(document.getElementById('physical_activity_hours').value.trim()),
+          sleep_hours_per_night: parseFloat(document.getElementById('sleep_hours_per_night').value.trim()),
+          stress_level: document.getElementById('stress_level').value,
+        };
+
+        setLoadingState(true);
+        try {
+          const data = await predictMentalHealthScore(payload);
+          renderPredictionResult(data.predicted_mental_health_score);
+        } catch (err) {
+          const isNetworkError = err instanceof TypeError;
+          const friendlyMsg = isNetworkError
+            ? 'Could not connect to the FastAPI backend at http://127.0.0.1:8000. Please ensure the server is running and CORS is enabled.'
+            : `Prediction request failed: ${err.message}`;
+          showApiError(friendlyMsg);
+        } finally {
+          setLoadingState(false);
+        }
+      });
+    });

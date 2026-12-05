@@ -1,0 +1,595 @@
+﻿<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindTrack â€” Mental Health Score Prediction</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted-teal': '#477C78',
+        'on-muted-teal': '#FFFFFF',
+        'primary-hover': '#316763',
+        'primary-tint': '#EAF3F1',
+        'soft-lavender': '#E9E5F4',
+        'on-soft-lavender': '#302F3A',
+        'warm-off-white': '#F8F8F5',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#292D32',
+        'dark-charcoal': '#292D32',
+        'text-muted': '#5B5F64',
+        'border-subtle': '#E0E2E9',
+        'border-focus': '#477C78',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+        'success': '#154F4B',
+        'success-container': '#EAF3F1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-warm-off-white text-dark-charcoal font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Header Component -->
+  <header id="app-header" class="sticky top-0 z-30 bg-surface-card border-b border-border-subtle">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-teal rounded">
+        <div class="w-10 h-10 rounded-md bg-primary-tint text-muted-teal flex items-center justify-center shrink-0">
+          <i data-lucide="heart-pulse" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-dark-charcoal leading-tight" data-design-text-token="title-md">MindTrack</span>
+          <span class="hidden sm:block font-label text-label-sm text-text-muted leading-tight" data-design-text-token="label-sm">Mental Health Score Prediction</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-1 sm:gap-2">
+        <a href="#home" class="px-3 py-2 rounded font-label text-label-lg text-dark-charcoal hover:bg-primary-tint hover:text-muted-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+        <a href="#assessment" class="px-3 py-2 rounded font-label text-label-lg text-dark-charcoal hover:bg-primary-tint hover:text-muted-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Assessment</a>
+        <a href="#about" class="px-3 py-2 rounded font-label text-label-lg text-dark-charcoal hover:bg-primary-tint hover:text-muted-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- HeroSection Component -->
+    <section id="home" class="py-12 sm:py-16 border-b border-border-subtle bg-surface-card">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 flex flex-col items-start gap-5">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-lavender text-on-soft-lavender">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Student Wellness Analytics</span>
+            </span>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-charcoal text-balance" data-design-text-token="display-lg">
+              Understand Your Digital Lifestyle
+            </h1>
+
+            <p class="font-body text-body-lg text-text-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+              Explore how your digital habits, academic routine, physical activity and sleep patterns relate to your mental health score.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#assessment" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-muted-teal text-on-muted-teal hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Assessment</span>
+                <i data-lucide="arrow-down" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+              <a href="#about" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-surface-card text-dark-charcoal border border-border-subtle hover:bg-soft-lavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">How It Works</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-warm-off-white border border-border-subtle rounded-lg p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-title text-title-md text-dark-charcoal" data-design-text-token="title-md">Assessment Dimensions</h2>
+                <span class="font-label text-label-sm text-text-muted tabular-nums" data-design-text-token="label-sm">12 Inputs</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-surface-card border border-border-subtle rounded-md p-3.5 flex items-start gap-3">
+                  <div class="w-8 h-8 rounded bg-primary-tint text-muted-teal flex items-center justify-center shrink-0">
+                    <i data-lucide="user" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Personal Info</p>
+                    <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Age, gender, country, level</p>
+                  </div>
+                </div>
+                <div class="bg-surface-card border border-border-subtle rounded-md p-3.5 flex items-start gap-3">
+                  <div class="w-8 h-8 rounded bg-soft-lavender text-on-soft-lavender flex items-center justify-center shrink-0">
+                    <i data-lucide="smartphone" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Digital Lifestyle</p>
+                    <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Platform, purpose, screen time</p>
+                  </div>
+                </div>
+                <div class="bg-surface-card border border-border-subtle rounded-md p-3.5 flex items-start gap-3">
+                  <div class="w-8 h-8 rounded bg-primary-tint text-muted-teal flex items-center justify-center shrink-0">
+                    <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Daily Routine</p>
+                    <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Study, activity, and sleep</p>
+                  </div>
+                </div>
+                <div class="bg-surface-card border border-border-subtle rounded-md p-3.5 flex items-start gap-3">
+                  <div class="w-8 h-8 rounded bg-soft-lavender text-on-soft-lavender flex items-center justify-center shrink-0">
+                    <i data-lucide="gauge" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Stress Level</p>
+                    <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Self-reported stress tier</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AssessmentForm Component -->
+    <section id="assessment" class="py-12 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 class="font-headline text-headline-lg text-dark-charcoal" data-design-text-token="headline-lg">Wellness Assessment</h2>
+            <p class="font-body text-body-md text-text-muted mt-1" data-design-text-token="body-md">Complete all four sections below to generate your predicted mental health score.</p>
+          </div>
+          <button type="button" id="reset-form-top" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-surface-card text-dark-charcoal border border-border-subtle hover:bg-soft-lavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change self-start sm:self-auto">
+            <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reset Form</span>
+          </button>
+        </div>
+
+        <!-- API Connection / Submission Error Banner -->
+        <div id="api-error-banner" role="alert" class="hidden mb-6 rounded-lg border border-error bg-error-container text-on-error-container p-4 flex items-start gap-3">
+          <i data-lucide="alert-circle" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+          <div class="flex-1">
+            <h3 class="font-title text-title-md" data-design-text-token="title-md">Unable to reach prediction service</h3>
+            <p id="api-error-message" class="font-body text-body-md mt-1" data-design-text-token="body-md">
+              Please verify that the FastAPI backend is running at http://127.0.0.1:8000 and try again.
+            </p>
+          </div>
+          <button type="button" id="dismiss-api-error" aria-label="Dismiss error message" class="p-1 rounded hover:bg-surface-card transition-colors duration-state-change">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <form id="mental-health-form" novalidate class="flex flex-col gap-6">
+
+          <!-- Section 1: PersonalInformation Component -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-border-subtle rounded-lg p-6 card-surface">
+            <header class="flex items-center gap-3 pb-4 mb-5 border-b border-border-subtle">
+              <div class="w-9 h-9 rounded-md bg-primary-tint text-muted-teal flex items-center justify-center shrink-0">
+                <i data-lucide="user" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-dark-charcoal" data-design-text-token="headline-md">Section 1: Personal Information</h3>
+                <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Demographic profile and academic standing</p>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+              <!-- Age -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Age</span>
+                <div class="relative">
+                  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                  </span>
+                  <input type="number" id="age" name="age" min="10" max="100" step="1" required placeholder="e.g., 24" class="w-full rounded border border-border-subtle bg-surface-card pl-10 pr-3.5 py-2.5 font-body text-body-md text-dark-charcoal placeholder:text-text-muted focus:border-border-focus focus:ring-1 focus:ring-border-focus transition-colors duration-state-change tabular-nums">
+                </div>
+                <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">Valid range: 10 to 100 years</span>
+                <span id="error-age" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+
+              <!-- Gender -->
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Gender</span>
+                <div class="relative">
+                  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                  </span>
+                  <select id="gender" name="gender" required class="w-full rounded border border-border-subtle bg-surface-card pl-10 pr-8 py-2.5 font-body text-body-md text-dark-charcoal focus:border-border-focus focus:ring-1 focus:ring-border-focus transition-colors duration-state-change">
+                    <option value disabled selected>Select gender</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                  </select>
+                </div>
+                <span id="error-gender" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+
+              <!-- Country -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Country</span>
+                <div class="relative">
+                  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                  </span>
+                  <input type="text" id="country" name="country" list="country-suggestions" required placeholder="e.g., India" autocomplete="country-name" class="w-full rounded border border-border-subtle bg-surface-card pl-10 pr-3.5 py-2.5 font-body text-body-md text-dark-charcoal placeholder:text-text-muted focus:border-border-focus focus:ring-1 focus:ring-border-focus transition-colors duration-state-change">
+                  <datalist id="country-suggestions">
+                    <option value="India"></option>
+                    <option value="USA"></option>
+                    <option value="Canada"></option>
+                    <option value="Australia"></option>
+                    <option value="UK"></option>
+                    <option value="Germany"></option>
+                    <option value="Mexico"></option>
+                    <option value="Turkey"></option>
+                    <option value="France"></option>
+                    <option value="Other"></option>
+                  </datalist>
+                </div>
+                <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">Start typing for country suggestions</span>
+                <span id="error-country" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+
+              <!-- Academic Level -->
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Academic Level</span>
+                <div class="relative">
+                  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                  </span>
+                  <select id="academic_level" name="academic_level" required class="w-full rounded border border-border-subtle bg-surface-card pl-10 pr-8 py-2.5 font-body text-body-md text-dark-charcoal focus:border-border-focus focus:ring-1 focus:ring-border-focus transition-colors duration-state-change">
+                    <option value disabled selected>Select academic level</option>
+                    <option value="Undergraduate">Undergraduate</option>
+                    <option value="Graduate">Graduate</option>
+                    <option value="High School">High School</option>
+                  </select>
+                </div>
+                <span id="error-academic_level" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+            </div>
+          </article>
+
+          <!-- Section 2: DigitalLifestyle Component -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-border-subtle rounded-lg p-6 card-surface">
+            <header class="flex items-center gap-3 pb-4 mb-5 border-b border-border-subtle">
+              <div class="w-9 h-9 rounded-md bg-soft-lavender text-on-soft-lavender flex items-center justify-center shrink-0">
+                <i data-lucide="smartphone" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-dark-charcoal" data-design-text-token="headline-md">Section 2: Digital Lifestyle</h3>
+                <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Primary platform, intent, and daily screen engagement</p>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Most Used Platform -->
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Most Used Platform</span>
+                <div class="relative">
+                  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                  </span>
+                  <select id="most_used_platform" name="most_used_platform" required class="w-full rounded border border-border-subtle bg-surface-card pl-10 pr-8 py-2.5 font-body text-body-md text-dark-charcoal focus:border-border-focus focus:ring-1 focus:ring-border-focus transition-colors duration-state-change">
+                    <option value disabled selected>Select platform</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="Snapchat">Snapchat</option>
+                    <option value="Twitter">Twitter</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="LINE">LINE</option>
+                    <option value="KakaoTalk">KakaoTalk</option>
+                    <option value="VKontakte">VKontakte</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="WeChat">WeChat</option>
+                  </select>
+                </div>
+                <span id="error-most_used_platform" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+
+              <!-- Purpose of Use -->
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Purpose of Use</span>
+                <div class="relative">
+                  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted">
+                    <i data-lucide="compass" class="w-4 h-4"></i>
+                  </span>
+                  <select id="purpose_of_use" name="purpose_of_use" required class="w-full rounded border border-border-subtle bg-surface-card pl-10 pr-8 py-2.5 font-body text-body-md text-dark-charcoal focus:border-border-focus focus:ring-1 focus:ring-border-focus transition-colors duration-state-change">
+                    <option value disabled selected>Select primary purpose</option>
+                    <option value="Networking">Networking</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="News">News</option>
+                  </select>
+                </div>
+                <span id="error-purpose_of_use" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+
+              <!-- Average Daily Usage Hours -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Average Daily Usage Hours</span>
+                <div class="relative">
+                  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                  </span>
+                  <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.1" required placeholder="e.g., 4.5" class="w-full rounded border border-border-subtle bg-surface-card pl-10 pr-3.5 py-2.5 font-body text-body-md text-dark-charcoal placeholder:text-text-muted focus:border-border-focus focus:ring-1 focus:ring-border-focus transition-colors duration-state-change tabular-nums">
+                </div>
+                <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">Hours per day (0â€“24)</span>
+                <span id="error-avg_daily_usage_hours" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+
+              <!-- Daily Unlocks -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Daily Unlocks</span>
+                <div class="relative">
+                  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted">
+                    <i data-lucide="unlock" class="w-4 h-4"></i>
+                  </span>
+                  <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" required placeholder="e.g., 62" class="w-full rounded border border-border-subtle bg-surface-card pl-10 pr-3.5 py-2.5 font-body text-body-md text-dark-charcoal placeholder:text-text-muted focus:border-border-focus focus:ring-1 focus:ring-border-focus transition-colors duration-state-change tabular-nums">
+                </div>
+                <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">Whole number (0 or higher)</span>
+                <span id="error-daily_unlocks" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+            </div>
+          </article>
+
+          <!-- Section 3: DailyRoutine Component -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-border-subtle rounded-lg p-6 card-surface">
+            <header class="flex items-center gap-3 pb-4 mb-5 border-b border-border-subtle">
+              <div class="w-9 h-9 rounded-md bg-primary-tint text-muted-teal flex items-center justify-center shrink-0">
+                <i data-lucide="activity" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-dark-charcoal" data-design-text-token="headline-md">Section 3: Daily Routine</h3>
+                <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Academic focus, physical movement, and nightly rest</p>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <!-- Study Hours -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Study Hours</span>
+                <div class="relative">
+                  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                  </span>
+                  <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" required placeholder="e.g., 3.0" class="w-full rounded border border-border-subtle bg-surface-card pl-10 pr-3.5 py-2.5 font-body text-body-md text-dark-charcoal placeholder:text-text-muted focus:border-border-focus focus:ring-1 focus:ring-border-focus transition-colors duration-state-change tabular-nums">
+                </div>
+                <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">0â€“24 hours/day</span>
+                <span id="error-study_hours" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+
+              <!-- Physical Activity Hours -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Physical Activity Hours</span>
+                <div class="relative">
+                  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted">
+                    <i data-lucide="dumbbell" class="w-4 h-4"></i>
+                  </span>
+                  <input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="0.1" required placeholder="e.g., 1.0" class="w-full rounded border border-border-subtle bg-surface-card pl-10 pr-3.5 py-2.5 font-body text-body-md text-dark-charcoal placeholder:text-text-muted focus:border-border-focus focus:ring-1 focus:ring-border-focus transition-colors duration-state-change tabular-nums">
+                </div>
+                <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">0â€“24 hours/day</span>
+                <span id="error-physical_activity_hours" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+
+              <!-- Sleep Hours Per Night -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Sleep Hours Per Night</span>
+                <div class="relative">
+                  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted">
+                    <i data-lucide="moon" class="w-4 h-4"></i>
+                  </span>
+                  <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.1" required placeholder="e.g., 8.0" class="w-full rounded border border-border-subtle bg-surface-card pl-10 pr-3.5 py-2.5 font-body text-body-md text-dark-charcoal placeholder:text-text-muted focus:border-border-focus focus:ring-1 focus:ring-border-focus transition-colors duration-state-change tabular-nums">
+                </div>
+                <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">0â€“24 hours/night</span>
+                <span id="error-sleep_hours_per_night" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+            </div>
+          </article>
+
+          <!-- Section 4: StressAssessment Component -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-border-subtle rounded-lg p-6 card-surface">
+            <header class="flex items-center gap-3 pb-4 mb-5 border-b border-border-subtle">
+              <div class="w-9 h-9 rounded-md bg-soft-lavender text-on-soft-lavender flex items-center justify-center shrink-0">
+                <i data-lucide="gauge" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-dark-charcoal" data-design-text-token="headline-md">Section 4: Stress Assessment</h3>
+                <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">Current perceived stress level</p>
+              </div>
+            </header>
+
+            <div class="max-w-md">
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-charcoal" data-design-text-token="label-lg">Stress Level</span>
+                <div class="relative">
+                  <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-muted">
+                    <i data-lucide="activity" class="w-4 h-4"></i>
+                  </span>
+                  <select id="stress_level" name="stress_level" required class="w-full rounded border border-border-subtle bg-surface-card pl-10 pr-8 py-2.5 font-body text-body-md text-dark-charcoal focus:border-border-focus focus:ring-1 focus:ring-border-focus transition-colors duration-state-change">
+                    <option value disabled selected>Select stress level</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Very High">Very High</option>
+                  </select>
+                </div>
+                <span id="error-stress_level" role="alert" class="hidden font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+              </label>
+            </div>
+          </article>
+
+          <!-- Form Submit & Reset Controls -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2">
+            <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">
+              All 12 fields are required before running the prediction model.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="reset-form-bottom" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-surface-card text-dark-charcoal border border-border-subtle hover:bg-soft-lavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:cursor-not-allowed">
+                <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Reset Form</span>
+              </button>
+
+              <button type="submit" id="submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-muted-teal text-on-muted-teal hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change disabled:opacity-60 disabled:cursor-not-allowed">
+                <i id="submit-icon" data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+                <i id="submit-spinner" data-lucide="loader-2" class="w-4 h-4 animate-spin hidden" aria-hidden="true"></i>
+                <span id="submit-btn-text" class="font-label text-label-lg" data-design-text-token="label-lg">Predict Mental Health Score</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- PredictionResult Component (revealed after successful API response) -->
+        <section id="prediction-result-section" aria-live="polite" class="hidden mt-10">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card text-on-surface-card border border-border-subtle rounded-lg p-6 sm:p-8 card-surface">
+            <header class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-border-subtle">
+              <div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-success mb-2">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Model Prediction Complete</span>
+                </span>
+                <h3 class="font-headline text-headline-lg text-dark-charcoal" data-design-text-token="headline-lg">Predicted Mental Health Score</h3>
+              </div>
+
+              <div class="text-left sm:text-right">
+                <span class="font-label text-label-sm text-text-muted block" data-design-text-token="label-sm">Estimated Score</span>
+                <span id="predicted-score-value" class="font-display text-display-lg-mobile sm:text-display-lg text-muted-teal tabular-nums" data-design-text-token="display-lg">--</span>
+              </div>
+            </header>
+
+            <div class="py-6">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">Score Scale Indicator (0â€“10)</span>
+                <span id="predicted-score-percent" class="font-label text-label-sm text-dark-charcoal tabular-nums" data-design-text-token="label-sm">--</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-soft-lavender overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="score-progressbar">
+                <div id="score-progress-fill" class="h-full rounded-full bg-muted-teal transition-all duration-surface-enter ease-surface-enter" style="width: 0%;"></div>
+              </div>
+              <div class="flex justify-between mt-2 font-label text-label-sm text-text-muted tabular-nums">
+                <span data-design-text-token="label-sm">0</span>
+                <span data-design-text-token="label-sm">5</span>
+                <span data-design-text-token="label-sm">10</span>
+              </div>
+              <p class="font-body text-body-md text-text-muted mt-4" data-design-text-token="body-md">
+                This numerical output reflects the regression prediction from your submitted lifestyle and routine features. It is an analytical estimate and not a clinical diagnosis.
+              </p>
+            </div>
+
+            <footer class="pt-5 border-t border-border-subtle flex flex-wrap items-center justify-between gap-4">
+              <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">Returned directly from FastAPI /predict</span>
+              <button type="button" id="another-assessment-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-muted-teal text-on-muted-teal hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Perform Another Assessment</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-12 sm:py-16 bg-surface-card border-t border-border-subtle">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="md:col-span-1">
+            <h2 class="font-headline text-headline-md text-dark-charcoal" data-design-text-token="headline-md">About MindTrack</h2>
+            <p class="font-body text-body-md text-text-muted mt-2" data-design-text-token="body-md">
+              Built to connect everyday student habits with interpretable wellness analytics.
+            </p>
+          </div>
+          <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-lg bg-warm-off-white border border-border-subtle">
+              <h3 class="font-title text-title-md text-dark-charcoal mb-1" data-design-text-token="title-md">FastAPI ML Integration</h3>
+              <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">
+                Submits validated JSON payloads directly to the local prediction endpoint and renders the exact returned score.
+              </p>
+            </div>
+            <div class="p-4 rounded-lg bg-warm-off-white border border-border-subtle">
+              <h3 class="font-title text-title-md text-dark-charcoal mb-1" data-design-text-token="title-md">Non-Diagnostic Output</h3>
+              <p class="font-body text-body-md text-text-muted" data-design-text-token="body-md">
+                Scores are presented neutrally as statistical estimates without medical or clinical classification.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Component -->
+  <footer class="bg-warm-off-white border-t border-border-subtle py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-dark-charcoal">
+        <i data-lucide="heart-pulse" class="w-4 h-4 text-muted-teal" aria-hidden="true"></i>
+        <span class="font-title text-title-md" data-design-text-token="title-md">MindTrack</span>
+        <span class="font-body text-body-md text-text-muted" data-design-text-token="body-md">â€” Mental Health Score Prediction</span>
+      </div>
+      <p class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">
+        Student Wellness Analytics Dashboard
+      </p>
+    </div>
+  </footer>
+
+    <script src="script.js" defer></script>
+
+
+</body></html>
+

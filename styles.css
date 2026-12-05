@@ -1,0 +1,10 @@
+﻿@media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    .card-surface {
+      box-shadow: 0 1px 3px rgba(41, 45, 50, 0.04), 0 4px 12px rgba(41, 45, 50, 0.03);
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.6;
+    }
