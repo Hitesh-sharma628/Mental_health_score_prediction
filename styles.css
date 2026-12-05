@@ -1,6 +1,13 @@
 ﻿@media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
+    /* Keep the hero copy above the animated canvas and floating orbs. */
+    #home .max-w-6xl {
+      position: relative;
+      z-index: 2;
+      opacity: 1;
+      visibility: visible;
+    }
     /* Keep anchor targets fully visible below the sticky header. */
     #home, #assessment, #about, #prediction-result-section {
       scroll-margin-top: 5rem;

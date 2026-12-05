@@ -309,8 +309,11 @@ const API_BASE_URL = (window.MINDTRACK_API_URL || '').replace(/\/$/, '');
         scoreProgressBar.setAttribute('aria-valuenow', String(clamped));
         scoreProgressFill.style.width = `${pct}%`;
 
+        // Display the score as a modal so it is visible immediately, even
+        // when the submit button is at the bottom of a long form.
         resultSection.classList.remove('hidden');
-        resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        resultSection.classList.add('flex');
+        anotherAssessmentBtn.focus();
       }
 
       function resetAssessmentForm() {
@@ -318,6 +321,7 @@ const API_BASE_URL = (window.MINDTRACK_API_URL || '').replace(/\/$/, '');
         fieldIds.forEach((id) => setFieldError(id, ''));
         hideApiError();
         resultSection.classList.add('hidden');
+        resultSection.classList.remove('flex');
       }
 
       resetTopBtn.addEventListener('click', resetAssessmentForm);
@@ -326,7 +330,17 @@ const API_BASE_URL = (window.MINDTRACK_API_URL || '').replace(/\/$/, '');
 
       anotherAssessmentBtn.addEventListener('click', () => {
         resetAssessmentForm();
-        document.getElementById('assessment').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('age').focus();
+      });
+
+      resultSection.addEventListener('click', (event) => {
+        if (event.target === resultSection) resetAssessmentForm();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !resultSection.classList.contains('hidden')) {
+          resetAssessmentForm();
+        }
       });
 
       form.addEventListener('submit', async (event) => {
