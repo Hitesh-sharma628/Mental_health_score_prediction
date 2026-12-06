@@ -138,12 +138,12 @@ function init3DExperience() {
   });
 }
 
-// The frontend and API are served by the same FastAPI app, so a relative URL
-// automatically targets the current local or Render deployment.  A separate
-// API can still be supplied before this script loads via MINDTRACK_API_URL.
+// Use the local API during development and the deployed API for the hosted UI.
 const DEFAULT_API_BASE_URL = window.location.protocol === 'file:'
+  || window.location.hostname === 'localhost'
+  || window.location.hostname === '127.0.0.1'
   ? 'http://127.0.0.1:8000'
-  : '';
+  : 'https://mental-health-score-prediction-tik8.onrender.com';
 const API_BASE_URL = (window.MINDTRACK_API_URL || DEFAULT_API_BASE_URL).replace(/\/$/, '');
 
     async function predictMentalHealthScore(payload) {
