@@ -17,6 +17,12 @@ BASE_DIR = Path(__file__).resolve().parent
 # Keep the model file beside app.py, or set MODEL_PATH to its full path.
 MODEL_PATH = Path(os.getenv("MODEL_PATH", str(BASE_DIR / "Mental_health_score.pkl")))
 model = joblib.load(MODEL_PATH)
+regressor = model.named_steps["model"]
+MODEL_REFERENCE_AVERAGE_SCORE = round(
+    sum(tree.tree_.value[0][0][0] for tree in regressor.estimators_)
+    / len(regressor.estimators_),
+    2,
+)
 
 # These are the country categories used when the model was trained.
 TOP_COUNTRIES = {
@@ -45,6 +51,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 class StudentData(BaseModel):
     age: int = Field(..., ge=10, le=100)
     gender: Literal["Male", "Female"]
@@ -66,6 +73,7 @@ class StudentData(BaseModel):
 
 class PredictionResponse(BaseModel):
     predicted_mental_health_score: float
+    reference_average_score: float
 
 
 def normalize_country(country: str) -> str:
@@ -137,5 +145,6 @@ def predict(data: StudentData):
     prediction = float(model.predict(input_row)[0])
 
     return PredictionResponse(
-        predicted_mental_health_score=round(prediction, 2)
+        predicted_mental_health_score=round(prediction, 2),
+        reference_average_score=MODEL_REFERENCE_AVERAGE_SCORE,
     )

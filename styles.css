@@ -50,3 +50,16 @@
         gap: 1.25rem;
       }
     }
+
+    .provider-map-frame {
+      display: block;
+      width: 100%;
+      height: 20rem;
+      border: 0;
+    }
+
+    @media (max-width: 40rem) {
+      .provider-map-frame {
+        height: 16rem;
+      }
+    }

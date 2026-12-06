@@ -528,7 +528,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p class="font-body text-body-md text-text-muted mt-4" data-design-text-token="body-md">
                 This numerical output reflects the regression prediction from your submitted lifestyle and routine features. It is an analytical estimate and not a clinical diagnosis.
               </p>
+              <p id="score-comparison" class="font-body text-body-md text-text-muted mt-2" role="status"></p>
             </div>
+
+            <section id="low-score-guidance" class="hidden border-t border-border-subtle pt-5" aria-labelledby="guidance-title">
+              <h4 id="guidance-title" class="font-headline text-headline-md text-dark-charcoal">Small steps you could try</h4>
+              <p class="font-body text-body-md text-text-muted mt-1">These general ideas are based on the habits you shared. Your score is not a diagnosis, and these suggestions are not a substitute for professional care.</p>
+              <ul id="wellness-tips" class="mt-3 list-disc space-y-2 pl-5 font-body text-body-md text-dark-charcoal"></ul>
+
+              <div class="mt-6 border-t border-border-subtle pt-5">
+                <h4 class="font-title text-title-md text-dark-charcoal">Find a psychiatrist nearby</h4>
+                <p class="font-body text-body-md text-text-muted mt-1">Enter a city or postal code to search Google Maps. Your location is only shared when you submit this search. Listings are provided by Google Maps; please verify credentials and availability.</p>
+                <form id="provider-search-form" class="mt-3 flex flex-col gap-3 sm:flex-row">
+                  <label class="sr-only" for="provider-location">City or postal code</label>
+                  <input id="provider-location" name="location" type="search" maxlength="120" required placeholder="e.g., Bengaluru or 560001" class="min-w-0 flex-1 rounded border border-border-subtle bg-surface-card px-3.5 py-2.5 font-body text-body-md text-dark-charcoal placeholder:text-text-muted focus:border-border-focus focus:ring-1 focus:ring-border-focus">
+                  <button type="submit" class="inline-flex items-center justify-center gap-2 rounded bg-muted-teal px-5 py-2.5 font-label text-label-lg text-on-muted-teal hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted-teal focus-visible:ring-offset-2">
+                    <i data-lucide="map-pin" class="h-4 w-4" aria-hidden="true"></i>
+                    Search map
+                  </button>
+                </form>
+                <div id="provider-map-container" class="hidden mt-4 overflow-hidden rounded-lg border border-border-subtle">
+                  <iframe id="provider-map" title="Google Maps search for nearby psychiatrists" class="provider-map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <a id="provider-map-link" class="hidden mt-3 inline-flex font-label text-label-lg text-muted-teal underline" target="_blank" rel="noopener noreferrer">Open search in Google Maps</a>
+              </div>
+            </section>
 
             <footer class="pt-5 border-t border-border-subtle flex flex-wrap items-center justify-between gap-4">
               <span class="font-label text-label-sm text-text-muted" data-design-text-token="label-sm">Returned directly from FastAPI /predict</span>
