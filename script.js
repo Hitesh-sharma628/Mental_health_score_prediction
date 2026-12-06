@@ -51,8 +51,6 @@ function init3DExperience() {
   });
   const context = canvas.getContext('2d');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Generate points within a pair of brain lobes plus a small lower stem.
-  // Keeping the shape in normalized coordinates lets it scale cleanly on all screens.
   function isInsideBrain(x, y) {
     const leftLobe = ((x + 0.32) / 0.65) ** 2 + ((y + 0.08) / 0.72) ** 2 < 1;
     const rightLobe = ((x - 0.32) / 0.65) ** 2 + ((y + 0.08) / 0.72) ** 2 < 1;
@@ -96,14 +94,13 @@ function init3DExperience() {
       const y = centerY + particle.y * scale + Math.cos(timestamp * 0.0015 + particle.phase) * 2;
       const radius = 1.1 + particle.depth * 2.2;
       const alpha = 0.2 + particle.depth * 0.38;
-      renderedPoints.push({ x, y, alpha });
+      renderedPoints.push({ x, y });
       context.beginPath();
       context.arc(x, y, radius, 0, Math.PI * 2);
       context.fillStyle = `rgba(105, 241, 209, ${alpha})`;
       context.fill();
     }
 
-    // Fine connections turn the particles into a neural, brain-like structure.
     for (let index = 0; index < renderedPoints.length; index += 1) {
       const point = renderedPoints[index];
       for (let offset = 1; offset <= 3; offset += 1) {
@@ -138,13 +135,13 @@ function init3DExperience() {
   });
 }
 
-// Use the local API during development and the deployed API for the hosted UI.
 const DEFAULT_API_BASE_URL = window.location.protocol === 'file:'
   || window.location.hostname === 'localhost'
   || window.location.hostname === '127.0.0.1'
   ? 'http://127.0.0.1:8000'
   : 'https://mental-health-score-prediction-tik8.onrender.com';
 const API_BASE_URL = (window.MINDTRACK_API_URL || DEFAULT_API_BASE_URL).replace(/\/$/, '');
+const MODEL_REFERENCE_AVERAGE_SCORE = 6.22;
 
     async function predictMentalHealthScore(payload) {
       const response = await fetch(`${API_BASE_URL}/predict`, {
@@ -202,6 +199,14 @@ const API_BASE_URL = (window.MINDTRACK_API_URL || DEFAULT_API_BASE_URL).replace(
       const scoreProgressBar = document.getElementById('score-progressbar');
       const scoreProgressFill = document.getElementById('score-progress-fill');
       const anotherAssessmentBtn = document.getElementById('another-assessment-btn');
+      const scoreComparison = document.getElementById('score-comparison');
+      const guidanceSection = document.getElementById('low-score-guidance');
+      const wellnessTips = document.getElementById('wellness-tips');
+      const providerSearchForm = document.getElementById('provider-search-form');
+      const providerLocation = document.getElementById('provider-location');
+      const providerMapContainer = document.getElementById('provider-map-container');
+      const providerMap = document.getElementById('provider-map');
+      const providerMapLink = document.getElementById('provider-map-link');
 
       let isSubmitting = false;
 
@@ -336,7 +341,29 @@ const API_BASE_URL = (window.MINDTRACK_API_URL || DEFAULT_API_BASE_URL).replace(
         apiErrorBanner.classList.add('hidden');
       }
 
-      function renderPredictionResult(score) {
+      function buildWellnessTips(answers) {
+        const tips = [];
+
+        if (answers.sleep_hours_per_night < (answers.age < 18 ? 8 : 7)) {
+          tips.push('Try a steady wind-down routine and a regular bedtime that gives you enough time to rest.');
+        }
+        if (answers.physical_activity_hours < 0.5) {
+          tips.push('If it feels manageable, add a short walk, stretch, or movement break to your day.');
+        }
+        if (['High', 'Very High'].includes(answers.stress_level)) {
+          tips.push('Break one stressful task into a small next step, and consider talking it through with someone you trust.');
+        }
+        if (answers.avg_daily_usage_hours > 6) {
+          tips.push('Try one screen-free break or mute non-essential notifications during a focused activity.');
+        }
+        if (tips.length === 0) {
+          tips.push('Check in with someone you trust about how you have been feeling, and choose one small routine change that feels achievable.');
+        }
+
+        return tips.slice(0, 3);
+      }
+
+      function renderPredictionResult(score, referenceAverage, answers) {
         const clamped = Math.max(0, Math.min(10, score));
         const pct = Math.round((clamped / 10) * 100);
 
@@ -344,9 +371,27 @@ const API_BASE_URL = (window.MINDTRACK_API_URL || DEFAULT_API_BASE_URL).replace(
         scorePercentEl.textContent = `${score.toFixed(2)} / 10`;
         scoreProgressBar.setAttribute('aria-valuenow', String(clamped));
         scoreProgressFill.style.width = `${pct}%`;
+        guidanceSection.classList.add('hidden');
+        wellnessTips.replaceChildren();
+        providerSearchForm.reset();
+        providerLocation.setCustomValidity('');
+        providerMapContainer.classList.add('hidden');
+        providerMap.removeAttribute('src');
+        providerMapLink.classList.add('hidden');
+        providerMapLink.removeAttribute('href');
 
-        // Display the score as a modal so it is visible immediately, even
-        // when the submit button is at the bottom of a long form.
+        if (score < referenceAverage) {
+          scoreComparison.textContent = `This estimate is below the model reference average of ${referenceAverage.toFixed(2)} / 10. That comparison is not a diagnosis or a measure of your worth.`;
+          buildWellnessTips(answers).forEach((tip) => {
+            const item = document.createElement('li');
+            item.textContent = tip;
+            wellnessTips.appendChild(item);
+          });
+          guidanceSection.classList.remove('hidden');
+        } else {
+          scoreComparison.textContent = `This estimate is at or above the model reference average of ${referenceAverage.toFixed(2)} / 10. A higher score does not mean you cannot benefit from support.`;
+        }
+
         resultSection.classList.remove('hidden');
         resultSection.classList.add('flex');
         anotherAssessmentBtn.focus();
@@ -358,6 +403,12 @@ const API_BASE_URL = (window.MINDTRACK_API_URL || DEFAULT_API_BASE_URL).replace(
         hideApiError();
         resultSection.classList.add('hidden');
         resultSection.classList.remove('flex');
+        providerSearchForm.reset();
+        providerLocation.setCustomValidity('');
+        providerMapContainer.classList.add('hidden');
+        providerMap.removeAttribute('src');
+        providerMapLink.classList.add('hidden');
+        providerMapLink.removeAttribute('href');
       }
 
       resetTopBtn.addEventListener('click', resetAssessmentForm);
@@ -378,6 +429,27 @@ const API_BASE_URL = (window.MINDTRACK_API_URL || DEFAULT_API_BASE_URL).replace(
           resetAssessmentForm();
         }
       });
+
+      providerSearchForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const location = providerLocation.value.trim();
+        if (location.length < 2) {
+          providerLocation.setCustomValidity('Enter a city or postal code to search.');
+          providerLocation.reportValidity();
+          return;
+        }
+        providerLocation.setCustomValidity('');
+
+        const query = `psychiatrist near ${location}`;
+        const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
+        const searchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+        providerMap.src = mapUrl;
+        providerMapContainer.classList.remove('hidden');
+        providerMapLink.href = searchUrl;
+        providerMapLink.classList.remove('hidden');
+      });
+
+      providerLocation.addEventListener('input', () => providerLocation.setCustomValidity(''));
 
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -404,7 +476,10 @@ const API_BASE_URL = (window.MINDTRACK_API_URL || DEFAULT_API_BASE_URL).replace(
         setLoadingState(true);
         try {
           const data = await predictMentalHealthScore(payload);
-          renderPredictionResult(data.predicted_mental_health_score);
+          const referenceAverage = Number.isFinite(data.reference_average_score)
+            ? data.reference_average_score
+            : MODEL_REFERENCE_AVERAGE_SCORE;
+          renderPredictionResult(data.predicted_mental_health_score, referenceAverage, payload);
         } catch (err) {
           const isNetworkError = err instanceof TypeError;
           const friendlyMsg = isNetworkError
