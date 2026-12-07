@@ -12,6 +12,7 @@ MindTrack is a machine-learning web application that estimates a student's menta
 - Interactive browser form with validation
 - Animated 3D-inspired frontend: particles, floating colour orbs, and tilt cards
 - Automatic country grouping for model compatibility
+- Score comparison with the model reference average and personalized, practical wellness suggestions for below-average estimates
 - Interactive API documentation
 
 ## Project structure
@@ -103,9 +104,12 @@ Example response:
 
 ```json
 {
-  "predicted_mental_health_score": 7.55
+  "predicted_mental_health_score": 7.55,
+  "reference_average_score": 6.22
 }
 ```
+
+When an estimate is below the model reference average, the results page also offers up to three small suggestions based on the submitted sleep, activity, stress, and screen-use answers. These suggestions are general wellness prompts, not medical advice.
 
 ## Troubleshooting
 
